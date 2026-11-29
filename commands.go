@@ -323,6 +323,12 @@ func initCommands(
 			}, nil
 		},
 
+		"security-check": func() (cli.Command, error) {
+			return &command.SecurityCheckCommand{
+				Meta: meta,
+			}, nil
+		},
+
 		"version": func() (cli.Command, error) {
 			return &command.VersionCommand{
 				Meta:              meta,
@@ -473,6 +479,7 @@ func initCommands(
 	PrimaryCommands = []string{
 		"init",
 		"validate",
+		"security-check",
 		"plan",
 		"apply",
 		"destroy",
